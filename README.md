@@ -6,9 +6,9 @@
 This is the page Waveline uses to sign you in to Spotify **with your phone**: no PC needed, and no password typed on the 3DS.
 
 1. On your 3DS, open **Waveline** and choose **Sign in with phone**.
-2. Scan the code on the 3DS screen with your phone's camera.
+2. Type the address the 3DS shows (like `192.168.1.23`) into your phone's browser. The phone must be on the same Wi-Fi.
 3. Log in on Spotify's own website.
-4. Point the 3DS camera at the code your phone shows. Done.
+4. Tap **Send to my 3DS**. Done.
 
 ### Privacy
 - The page is static HTML, CSS and JavaScript. It has no server, no analytics, no cookies, and makes no requests of its own.
@@ -24,4 +24,4 @@ In the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), a
 https://waveline3ds.github.io/
 ```
 
-<sub>QR codes are drawn with Project Nayuki's QR Code generator library (MIT). Waveline is not affiliated with Spotify or Nintendo.</sub>
+<sub>Waveline is not affiliated with Spotify or Nintendo.</sub>
