@@ -1,5 +1,7 @@
-# GitHub Pages doesn't build pushes made by GitHub Apps (such as the one that
-# updates this site), so request a Pages build after every push to main.
+# Publishes the site with GitHub Actions on every push to main.
+# (GitHub Pages' own branch builds don't run for pushes made by GitHub Apps,
+# such as the one that updates this site.)
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 name: Publish site
 
 on:
@@ -8,18 +10,25 @@ on:
   workflow_dispatch:
 
 permissions:
-  pages: write
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  publish:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Request a GitHub Pages build
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          curl -fsS -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/pages/builds"
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
