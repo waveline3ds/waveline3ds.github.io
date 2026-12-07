@@ -1,38 +1,27 @@
-# Waveline phone sign-in page
+<p align="center"><img src="hero.png" alt="Waveline" width="720"></p>
 
-This folder is the static page that lets people sign in to Waveline with a
-phone. It is plain HTML/CSS/JS with no server, no build step, no analytics and
-no third-party requests. Spotify redirects here after login, and the page turns
-the one-time authorization code into a QR code for the 3DS camera. The PKCE
-verifier never leaves the 3DS, so the code is useless to anyone else.
+<h3 align="center">Waveline sign-in page</h3>
+<p align="center"><a href="https://waveline3ds.github.io/"><b>waveline3ds.github.io</b></a></p>
 
-## Publishing on GitHub Pages
+This is the page Waveline uses to sign you in to Spotify **with your phone**: no PC needed, and no password typed on the 3DS.
 
-1. Create a **public** repository, e.g. `waveline-signin`. Your app's source can
-   stay in a private repository: only these files need to be public.
-2. Upload the contents of this folder (`index.html`, `app.js`, `style.css`,
-   `qrcodegen.js`, `icon.png`, `.nojekyll`) to the root of the repository.
-3. Settings → Pages → *Deploy from a branch* → `main` / `(root)` → Save.
-4. Your page is at `https://<user>.github.io/waveline-signin/`. Open it once to check.
-5. Build the 3DS app with that address (the trailing `/` matters):
+1. On your 3DS, open **Waveline** and choose **Sign in with phone**.
+2. Scan the code on the 3DS screen with your phone's camera.
+3. Log in on Spotify's own website.
+4. Point the 3DS camera at the code your phone shows. Done.
 
-       make release SETUP_PAGE_URL=https://<user>.github.io/waveline-signin/
+### Privacy
+- The page is static HTML, CSS and JavaScript. It has no server, no analytics, no cookies, and makes no requests of its own.
+- It never sees your password, and never sees a Spotify access or refresh token.
+- The code it shows is a one-time Spotify authorization code. It expires within minutes and only works together with a secret that never leaves your 3DS.
+- It remembers your Client ID on your phone (Client IDs are public), so you only paste it once.
+- You can remove access at any time at [spotify.com/account/apps](https://www.spotify.com/account/apps/).
 
-Every Spotify app used with phone sign-in must list exactly that address under
-**Redirect URIs**. The page shows it with a Copy button.
+### Setting up your Spotify app
+In the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), add this exact Redirect URI to your app:
 
-Don't rename the repository or your GitHub account after release: the address is
-built into the 3DS app.
+```
+https://waveline3ds.github.io/
+```
 
-## Optional: built-in Client ID
-
-    make release SETUP_PAGE_URL=... SPOTIFY_CLIENT_ID=<your 32-char client id>
-
-Users then skip the "create a Spotify app" step. Spotify's Development Mode lets
-**at most 5 accounts** use one Client ID, and each must be added under User
-Management. Use this for yourself and friends, not for a public release.
-
-## Files
-
-* `qrcodegen.js`: QR Code generator library by Project Nayuki (MIT), compiled
-  from the TypeScript source.
+<sub>QR codes are drawn with Project Nayuki's QR Code generator library (MIT). Waveline is not affiliated with Spotify or Nintendo.</sub>
